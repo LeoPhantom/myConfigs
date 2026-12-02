@@ -66,6 +66,27 @@ if command -v fish >/dev/null 2>&1; then
   fish -c "fish_add_path ~/.local/bin"
 fi
 
+current_shell="$(basename -- "${SHELL:-}")"
+
+if [[ "$current_shell" == "bash" ]]; then
+  if [[ ! -d "${HOME}/.oh-my-bash" ]]; then
+    echo "▶ Installing Oh My Bash..."
+    bash -c "$(curl -fsSL https://raw.githubusercontent.com/ohmybash/ohmybash/master/tools/install.sh)" --unattended
+  else
+    echo "✔ Oh My Bash already installed"
+  fi
+elif [[ "$current_shell" == "zsh" ]]; then
+  if command -v zsh >/dev/null 2>&1 && [[ ! -d "${HOME}/.oh-my-zsh" ]]; then
+    echo "▶ Installing Oh My Zsh..."
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+  elif [[ -d "${HOME}/.oh-my-zsh" ]]; then
+    echo "✔ Oh My Zsh already installed"
+  else
+    echo "⚠ Zsh shell configured in \$SHELL, but zsh binary was not found"
+  fi
+fi
+  
+
 echo "✔ Installation complete!"
 echo "Log out and log back in to start i3."
 
