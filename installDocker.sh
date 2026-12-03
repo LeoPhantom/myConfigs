@@ -1,4 +1,6 @@
-!# /bin/bash 
+#!/bin/bash
+
+#Script for Debian systems to install docker 
 
 echo "Need to install curl" 
 
