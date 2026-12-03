@@ -5,7 +5,6 @@
 echo "Need to install curl" 
 
 sudo apt-get update
-sudo apt install curl
 
 
 sudo apt-get update
